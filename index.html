@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eden Cocktail & Gin Club | Callao Salvaje, Tenerife</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <style>
+
+    /* ── RESET ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+        --black:  #09090a;
+        --dark:   #111112;
+        --card:   #18181a;
+        --gold:   #C5A55A;
+        --gold2:  #D9BE7D;
+        --cream:  #F0EBE3;
+        --muted:  #8a8278;
+        --border: rgba(197,165,90,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        background: var(--black);
+        color: var(--cream);
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        line-height: 1.75;
+        overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    /* ── NAV ── */
+    nav {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 56px;
+        transition: background .4s, padding .4s, border-color .4s;
+        border-bottom: 1px solid transparent;
+    }
+
+    nav.scrolled {
+        background: rgba(9,9,10,0.96);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        padding: 11px 56px;
+        border-bottom-color: var(--border);
+    }
+
+    .nav-logo img { height: 42px; width: auto; }
+
+    .nav-links {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: rgba(240,235,227,0.8);
+        text-decoration: none;
+        font-family: 'Poppins', sans-serif;
+        font-size: 12.5px;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        transition: color .25s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .lang-toggle { display: flex; gap: 4px; }
+
+    .lang-btn {
+        background: none;
+        border: 1px solid rgba(197,165,90,0.3);
+        color: var(--muted);
+        font-family: 'Poppins', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        padding: 4px 10px;
+        cursor: pointer;
+        border-radius: 2px;
+        transition: all .25s;
+    }
+
+    .lang-btn.active { background: var(--gold); border-color: var(--gold); color: var(--black); }
+    .lang-btn:hover:not(.active) { border-color: var(--gold); color: var(--gold); }
+
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+
+    .nav-hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+    }
+
+    .nav-hamburger span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: var(--cream);
+    }
+
+    /* Mobile overlay */
+    .mob-menu {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 190;
+        background: rgba(9,9,10,0.98);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+    }
+
+    .mob-menu.open { display: flex; }
+
+    .mob-menu a {
+        font-family: 'Poppins', sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--cream);
+        text-decoration: none;
+        letter-spacing: -0.01em;
+        transition: color .2s;
+    }
+
+    .mob-menu a:hover { color: var(--gold); }
+
+    .mob-close {
+        position: absolute;
+        top: 22px;
+        right: 26px;
+        background: none;
+        border: none;
+        color: var(--cream);
+        font-size: 30px;
+        cursor: pointer;
+        line-height: 1;
+    }
+
+    /* ── HERO ── */
+    .hero {
+        position: relative;
+        height: 100vh;
+        min-height: 640px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 60%;
+        filter: saturate(1.45) brightness(1.08);
+    }
+
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to top,
+            rgba(9,7,3,0.94) 0%,
+            rgba(12,9,4,0.60) 40%,
+            rgba(9,7,3,0.25) 100%
+        );
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 0 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-eden-word {
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: clamp(100px, 18vw, 200px);
+        color: var(--gold2);
+        line-height: 0.85;
+        margin-bottom: 12px;
+        text-shadow: 0 2px 60px rgba(0,0,0,0.9), 0 0 30px rgba(0,0,0,0.7);
+        display: block;
+    }
+
+    .hero-sub-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: clamp(13px, 2vw, 18px);
+        font-weight: 700;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.92);
+        margin-bottom: 28px;
+        text-shadow: 0 2px 20px rgba(0,0,0,0.85);
+    }
+
+    .hero-tagline {
+        font-family: 'Poppins', sans-serif;
+        font-size: clamp(14px, 1.8vw, 17px);
+        font-weight: 400;
+        color: rgba(255,255,255,0.92);
+        max-width: 520px;
+        margin-bottom: 44px;
+        line-height: 1.7;
+        text-shadow: 0 1px 12px rgba(0,0,0,0.8);
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-block;
+        padding: 14px 40px;
+        background: var(--gold);
+        color: var(--black);
+        text-decoration: none;
+        font-family: 'Poppins', sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        border: 2px solid var(--gold);
+        border-radius: 2px;
+        cursor: pointer;
+        transition: background .3s, color .3s, transform .2s;
+    }
+
+    .btn:hover { background: transparent; color: var(--gold); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--gold); }
+    .btn-outline:hover { background: var(--gold); color: var(--black); }
+
+    /* ── SECTION SHARED ── */
+    .section      { padding: 104px 72px; }
+    .section-dark { padding: 104px 72px; background: var(--dark); }
+
+    .s-label {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 16px;
+    }
+
+    .s-label::before {
+        content: '';
+        display: block;
+        width: 28px;
+        height: 2px;
+        background: var(--gold);
+        flex-shrink: 0;
+    }
+
+    .s-h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: clamp(30px, 4vw, 52px);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+    }
+
+    .s-h2 .gold { color: var(--gold2); }
+
+    /* Eden brand name in headings */
+    .eden-font {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        color: var(--gold2);
+    }
+
+    /* ── COCKTAILS FEATURE ── */
+    .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 660px;
+    }
+
+    .split-img {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .split-img img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .7s ease;
+    }
+
+    .split-img:hover img { transform: scale(1.05); }
+
+    .split-text {
+        background: var(--dark);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 72px 72px;
+        gap: 0;
+    }
+
+    .split-text .s-h2 { margin-bottom: 22px; font-size: clamp(24px, 3vw, 40px); }
+
+    .split-text p {
+        font-size: 15px;
+        color: rgba(255,255,255,0.88);
+        line-height: 1.85;
+        margin-bottom: 24px;
+    }
+
+    .ckt-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 32px;
+        border-top: 1px solid var(--border);
+        padding-top: 24px;
+    }
+
+    .ckt-info-lbl {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 8px;
+    }
+
+    .ckt-info-grid p {
+        font-size: 14px;
+        color: rgba(255,255,255,0.88);
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    /* ── EDUARDO ── */
+    .edu-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+    }
+
+    .edu-photo {
+        overflow: hidden;
+        border-radius: 2px;
+    }
+
+    .edu-photo img {
+        width: 100%;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        object-position: center top;
+        transition: transform .7s ease;
+    }
+
+    .edu-photo:hover img { transform: scale(1.04); }
+
+    .edu-text .s-h2 { margin-bottom: 20px; margin-top: 4px; }
+
+    /* Bigger label for Eduardo section */
+    .edu-text .s-label {
+        font-size: 15px;
+        letter-spacing: 0.08em;
+        margin-bottom: 20px;
+    }
+
+    .edu-text p {
+        font-size: 15px;
+        color: rgba(255,255,255,0.88);
+        line-height: 1.85;
+        margin-bottom: 18px;
+    }
+
+
+    .edu-ig-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--gold);
+        text-decoration: none;
+        font-family: 'Poppins', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-top: 8px;
+        transition: color .25s;
+    }
+
+    .edu-ig-link:hover { color: var(--gold2); }
+
+    .edu-ig-link svg { width: 18px; height: 18px; }
+
+    /* ── PERFORMANCES STRIP ── */
+    .perf-section {
+        background: var(--dark);
+    }
+
+    .perf-header { margin-bottom: 40px; }
+
+    .perf-header .s-h2 { margin-bottom: 14px; }
+
+    .perf-note {
+        font-size: 15px;
+        color: rgba(255,255,255,0.88);
+        line-height: 1.8;
+        max-width: 640px;
+    }
+
+    .perf-social-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--gold);
+        text-decoration: none;
+        font-family: 'Poppins', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-top: 18px;
+        transition: color .25s;
+    }
+
+    .perf-social-link:hover { color: var(--gold2); }
+
+    .perf-strip {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin-top: 40px;
+    }
+
+    .perf-item {
+        aspect-ratio: 3/4;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+    }
+
+    .perf-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .6s ease;
+    }
+
+    .perf-item:hover img { transform: scale(1.08); }
+
+    /* ── VIDEOS SECTION ── */
+    .videos-section { background: var(--black); }
+
+    .videos-header { margin-bottom: 64px; }
+    .videos-header .s-h2 { margin-bottom: 12px; }
+
+    .videos-header p {
+        font-size: 15px;
+        color: rgba(255,255,255,0.88);
+        max-width: 480px;
+    }
+
+    .phones-row {
+        display: flex;
+        justify-content: center;
+        gap: 48px;
+        flex-wrap: wrap;
+    }
+
+    /* Phone frame */
+    .phone-wrap { position: relative; }
+
+    .phone {
+        width: 272px;
+        background: #1c1c1e;
+        border-radius: 50px;
+        padding: 12px;
+        box-shadow:
+            0 0 0 2px #2c2c2e,
+            0 0 0 3px #3a3a3c,
+            0 40px 100px rgba(0,0,0,0.75),
+            inset 0 1px 0 rgba(255,255,255,0.08);
+        position: relative;
+    }
+
+    /* Volume buttons left */
+    .phone::before {
+        content: '';
+        position: absolute;
+        left: -5px;
+        top: 92px;
+        width: 5px;
+        height: 30px;
+        background: #3a3a3c;
+        border-radius: 3px 0 0 3px;
+        box-shadow: 0 44px 0 #3a3a3c, 0 82px 0 #3a3a3c;
+    }
+
+    /* Power button right */
+    .phone::after {
+        content: '';
+        position: absolute;
+        right: -5px;
+        top: 116px;
+        width: 5px;
+        height: 60px;
+        background: #3a3a3c;
+        border-radius: 0 3px 3px 0;
+    }
+
+    .phone-screen {
+        background: #000;
+        border-radius: 40px;
+        overflow: hidden;
+        height: 540px;
+        position: relative;
+    }
+
+    /* Dynamic Island */
+    .phone-island {
+        position: absolute;
+        top: 13px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 28px;
+        background: #000;
+        border-radius: 20px;
+        z-index: 30;
+        pointer-events: none;
+    }
+
+    .phone-content {
+        position: absolute;
+        inset: 0;
+    }
+
+    /* Instagram reel-style preview */
+    .ig-preview {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #111;
+    }
+
+    .ig-preview-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .ig-gradient {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to top,
+            rgba(0,0,0,0.85) 0%,
+            rgba(0,0,0,0.1) 50%,
+            rgba(0,0,0,0.4) 100%
+        );
+    }
+
+    /* Top bar */
+    .ig-top {
+        position: absolute;
+        top: 46px;
+        left: 14px;
+        right: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .ig-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 2px solid var(--gold);
+        overflow: hidden;
+        flex-shrink: 0;
+        background: var(--dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ig-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .ig-handle-text {
+        font-family: 'Poppins', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: #fff;
+        text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+
+    /* Center play */
+    .ig-play {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 54px;
+        height: 54px;
+        background: rgba(255,255,255,0.18);
+        backdrop-filter: blur(4px);
+        border-radius: 50%;
+        border: 2px solid rgba(255,255,255,0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background .25s, transform .25s;
+    }
+
+    .ig-play svg { width: 22px; height: 22px; fill: white; margin-left: 3px; }
+
+    /* Right sidebar icons */
+    .ig-sidebar {
+        position: absolute;
+        right: 12px;
+        bottom: 90px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .ig-icon {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+    }
+
+    .ig-icon svg { width: 24px; height: 24px; stroke: white; stroke-width: 1.8; fill: none; }
+    .ig-icon span { font-size: 10px; color: rgba(255,255,255,0.9); font-family: 'Inter', sans-serif; }
+
+    /* Bottom info */
+    .ig-bottom {
+        position: absolute;
+        bottom: 16px;
+        left: 14px;
+        right: 60px;
+    }
+
+    .ig-caption-text {
+        font-family: 'Inter', sans-serif;
+        font-size: 12px;
+        color: rgba(255,255,255,0.9);
+        line-height: 1.4;
+        margin-top: 6px;
+    }
+
+    /* Music bar */
+    .ig-music {
+        position: absolute;
+        bottom: 58px;
+        left: 14px;
+        right: 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'Inter', sans-serif;
+        font-size: 10px;
+        color: rgba(255,255,255,0.8);
+    }
+
+    .ig-music-disc {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #333;
+        border: 2px solid rgba(255,255,255,0.3);
+        flex-shrink: 0;
+        animation: spin 4s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Tap overlay link */
+    .ig-tap-link {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .ig-tap-link:hover .ig-play {
+        background: rgba(197,165,90,0.35);
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    /* Phone label */
+    .phone-label {
+        text-align: center;
+        margin-top: 24px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #ffffff;
+    }
+
+    /* ── MENU ── */
+    .menu-section { background: var(--black); }
+    .menu-inner {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 0 48px;
+    }
+    .menu-header { text-align: center; margin-bottom: 56px; }
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2px;
+    }
+    .menu-item {
+        background: var(--card);
+        padding: 28px 32px;
+        border: 1px solid var(--border);
+        transition: border-color .3s;
+    }
+    .menu-item:hover { border-color: rgba(197,165,90,0.4); }
+    .menu-item-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+    .menu-item-name {
+        font-family: 'Poppins', sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        color: white;
+    }
+    .menu-item-price {
+        font-family: 'Poppins', sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--gold2);
+        white-space: nowrap;
+    }
+    .menu-item-desc {
+        font-size: 13px;
+        color: rgba(255,255,255,0.7);
+        line-height: 1.7;
+    }
+    @media (max-width: 640px) {
+        .menu-grid { grid-template-columns: 1fr; }
+        .menu-inner { padding: 0 20px; }
+    }
+
+    /* ── GALLERY ── */
+    .gallery-header { margin-bottom: 48px; }
+    .gallery-header .s-h2 { margin-bottom: 12px; }
+    .gallery-header p { font-size: 15px; color: rgba(255,255,255,0.88); }
+
+    .gallery-track {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 16px;
+        cursor: grab;
+        user-select: none;
+    }
+
+    .gallery-track:active { cursor: grabbing; }
+
+    .gallery-track::-webkit-scrollbar { height: 3px; }
+    .gallery-track::-webkit-scrollbar-track { background: var(--card); }
+    .gallery-track::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    .g-item {
+        flex-shrink: 0;
+        width: 260px;
+        height: 340px;
+        overflow: hidden;
+        scroll-snap-align: start;
+    }
+
+    .g-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+        transition: transform .6s ease;
+    }
+
+    .g-item:hover img { transform: scale(1.06); }
+
+    /* ── BOOK A TABLE ── */
+    .book-section { position: relative; overflow: hidden; }
+
+    .book-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: saturate(0.6);
+    }
+
+    .book-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(9,9,10,0.88);
+    }
+
+    .book-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 700px;
+    }
+
+    .book-inner .s-h2 { margin-bottom: 12px; }
+
+    .book-inner > p {
+        font-size: 15px;
+        color: rgba(255,255,255,0.88);
+        margin-bottom: 40px;
+    }
+
+    .book-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .full-col { grid-column: 1 / -1; }
+
+    .f-group { display: flex; flex-direction: column; gap: 7px; }
+
+    .f-group label {
+        font-family: 'Poppins', sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--gold);
+    }
+
+    .f-group input,
+    .f-group select,
+    .f-group textarea {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(197,165,90,0.2);
+        color: var(--cream);
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        padding: 12px 15px;
+        outline: none;
+        border-radius: 2px;
+        width: 100%;
+        transition: border-color .25s;
+        -webkit-appearance: none;
+    }
+
+    .f-group input:focus,
+    .f-group select:focus,
+    .f-group textarea:focus { border-color: var(--gold); }
+
+    .f-group select { background-color: #1a1a1c; cursor: pointer; }
+    .f-group select option { background: #1a1a1c; }
+    .f-group textarea { resize: vertical; min-height: 90px; }
+
+    /* ── FIND US ── */
+    .find-grid {
+        display: grid;
+        grid-template-columns: 1fr 1px 1fr 1px 1fr;
+        margin-top: 56px;
+    }
+
+    .find-col { padding: 0 48px 0 0; }
+    .find-col + .find-col { padding: 0 48px; }
+    .find-col:last-child { padding: 0 0 0 48px; }
+
+    .find-sep { background: var(--border); }
+
+    .find-col-lbl {
+        display: block;
+        font-family: 'Poppins', sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 16px;
+    }
+
+    .find-col p {
+        font-size: 15px;
+        color: rgba(255,255,255,0.88);
+        line-height: 1.8;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+        border-top: 1px solid var(--border);
+        padding: 36px 72px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .footer-logo img { height: 32px; width: auto; }
+
+    .footer-copy { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+
+    .footer-social { display: flex; gap: 20px; }
+
+    .footer-social a {
+        font-family: 'Poppins', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color .25s;
+    }
+
+    .footer-social a:hover { color: var(--gold); }
+
+    /* ── FADE ANIMATION ── */
+    .fade-up {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1060px) {
+        nav, nav.scrolled { padding-left: 32px; padding-right: 32px; }
+        .section, .section-dark { padding: 84px 32px; }
+        .split-text { padding: 56px 48px; }
+        .edu-grid { gap: 52px; }
+        footer { padding: 32px 32px; }
+    }
+
+    @media (max-width: 800px) {
+        nav { padding: 14px 20px; }
+        nav.scrolled { padding: 10px 20px; }
+        .nav-links { display: none; }
+        .nav-hamburger { display: flex; }
+        .section, .section-dark { padding: 68px 20px; }
+
+        .split { grid-template-columns: 1fr; min-height: auto; }
+        .split-img { min-height: 300px; position: relative; }
+        .split-img img { position: absolute; }
+        .split-text { padding: 44px 20px; }
+
+        .edu-grid { grid-template-columns: 1fr; gap: 36px; }
+        .edu-photo img { aspect-ratio: 16/10; }
+
+        .perf-strip { grid-template-columns: repeat(3, 1fr); }
+        .perf-strip .perf-item:nth-child(4),
+        .perf-strip .perf-item:nth-child(5) { display: none; }
+
+        .phones-row { gap: 24px; }
+        .phone { width: 230px; }
+        .phone-screen { height: 460px; }
+
+        .g-item { width: 200px; height: 270px; }
+
+        .book-form { grid-template-columns: 1fr; }
+        .full-col { grid-column: auto; }
+
+        .find-grid { grid-template-columns: 1fr; gap: 36px; margin-top: 40px; }
+        .find-col, .find-col + .find-col, .find-col:last-child { padding: 0; }
+        .find-sep { display: none; }
+
+        footer { padding: 28px 20px; flex-direction: column; text-align: center; }
+    }
+
+    </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+    <a href="#top" class="nav-logo">
+        <img src="brand_asests/eden-logo.png" alt="Eden Cocktail & Gin Club">
+    </a>
+    <ul class="nav-links">
+        <li><a href="#cocktails"    data-key="nav-ckt">Cocktails</a></li>
+        <li><a href="#eduardo"      data-key="nav-edu">Our Bartender</a></li>
+        <li><a href="#performances" data-key="nav-perf">Evenings</a></li>
+        <li><a href="#videos"       data-key="nav-vids">Videos</a></li>
+        <li><a href="#book"         data-key="nav-book">Book a Table</a></li>
+    </ul>
+    <div class="nav-right">
+        <div class="lang-toggle">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn"        data-lang="es">ES</button>
+        </div>
+        <button class="nav-hamburger" id="menuOpen">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mob-menu" id="mobMenu">
+    <button class="mob-close" id="menuClose">&#x2715;</button>
+    <a href="#cocktails"    data-key="nav-ckt"  onclick="closeMob()">Cocktails</a>
+    <a href="#eduardo"      data-key="nav-edu"  onclick="closeMob()">Our Bartender</a>
+    <a href="#performances" data-key="nav-perf" onclick="closeMob()">Evenings</a>
+    <a href="#videos"       data-key="nav-vids" onclick="closeMob()">Videos</a>
+    <a href="#book"         data-key="nav-book" onclick="closeMob()">Book a Table</a>
+    <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn"        data-lang="es">ES</button>
+    </div>
+</div>
+
+<!-- ── HERO ── -->
+<div id="top"></div>
+<section class="hero">
+    <img class="hero-img"
+         src="brand_asests/cocktails-tenerife-nightlife-1024x768.jpeg.webp"
+         alt="Eden Cocktail & Gin Club, Callao Salvaje at night">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <span class="hero-eden-word">Eden</span>
+        <div class="hero-sub-title" data-key="hero-subtitle">Cocktail &amp; Gin Club</div>
+        <p class="hero-tagline" data-key="hero-tagline">Callao Salvaje's premier cocktail bar, renowned for its expertly crafted cocktails, stylish ambience &amp; exceptional service.</p>
+        <a href="#book" class="btn" data-key="hero-btn">Book a Table</a>
+    </div>
+</section>
+
+<!-- ── COCKTAILS FEATURE (2nd picture = cokstails.png) ── -->
+<div id="cocktails" class="split">
+    <div class="split-img">
+        <img src="brand_asests/cokstails.png" alt="Eden signature cocktails">
+    </div>
+    <div class="split-text fade-up">
+        <div class="s-label" data-key="ckt-label">Cocktail Bar</div>
+        <h2 class="s-h2" data-key="ckt-h2">Where Memories<br>Are <span class="gold">Made</span></h2>
+        <p data-key="ckt-p1">Stylish and trendy cocktail bar, nestled in the heart of Callao Salvaje. Get ready to experience a whole new level of taste sensations and a haven for cocktail enthusiasts!</p>
+        <div class="ckt-info-grid">
+            <div>
+                <span class="ckt-info-lbl" data-key="ckt-hrs-lbl">Opening Hours</span>
+                <p data-key="ckt-hrs">Tue to Sun: 17:00 to 01:00<br>Monday: Closed</p>
+            </div>
+            <div>
+                <span class="ckt-info-lbl" data-key="ckt-addr-lbl">Address</span>
+                <p data-key="ckt-addr">Calle el Jable 43<br>CC Apolo Sur II Local C1 y C3<br>Callao Salvaje, Adeje 38678</p>
+            </div>
+        </div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            <a href="#menu" class="btn" data-key="ckt-menu-btn">Signature Cocktails</a>
+            <a href="#book" class="btn btn-outline" data-key="ckt-btn">Reserve Your Table</a>
+        </div>
+    </div>
+</div>
+
+<!-- ── EVERY NIGHT PERFORMANCES (moved above Eduardo) ── -->
+<section id="performances" class="section-dark perf-section">
+    <div class="perf-header fade-up">
+        <div class="s-label" data-key="perf-label">Live at Eden</div>
+        <h2 class="s-h2" data-key="perf-h2">Live Performances<br>at <span class="eden-font">Eden</span></h2>
+        <p class="perf-note" data-key="perf-note" style="margin-top:20px;">Our stage comes alive every night with incredible live talent. Expect soulful vocals, live guitar, acoustic duos and more. No two evenings at Eden are ever the same. Follow us on Instagram to see who is performing tonight.</p>
+        <a href="https://www.instagram.com/edencocktailginclub" target="_blank" rel="noopener" class="perf-social-link" data-key="perf-ig">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            Follow us for tonight's lineup
+        </a>
+    </div>
+    <div class="perf-strip fade-up">
+        <div class="perf-item">
+            <img src="brand_asests/rest.png" alt="Eden restaurant evening">
+        </div>
+        <div class="perf-item">
+            <img src="brand_asests/singer.jpg" alt="Live singers at Eden">
+        </div>
+        <div class="perf-item">
+            <img src="brand_asests/gitarist.png" alt="Live guitar at Eden">
+        </div>
+        <div class="perf-item">
+            <img src="brand_asests/Eden Cocktails Callao Salvaje-34.jpg" alt="Eden atmosphere">
+        </div>
+        <div class="perf-item">
+            <img src="brand_asests/cocktail-bar-opening-tenerife-1024x768.jpg.webp" alt="Eden bar">
+        </div>
+    </div>
+</section>
+
+<!-- ── COCKTAIL MENU ── -->
+<section id="menu" class="section menu-section">
+    <div class="menu-inner fade-up">
+        <div class="menu-header">
+            <div class="s-label">Our Menu</div>
+            <h2 class="s-h2">Signature <span class="gold">Cocktails</span></h2>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-item-top">
+                    <span class="menu-item-name">Cosmopolitan</span>
+                    <span class="menu-item-price">€8.00</span>
+                </div>
+                <p class="menu-item-desc">Citrus vodka, Cointreau, cranberry juice, lime juice</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-top">
+                    <span class="menu-item-name">Tom Collins</span>
+                    <span class="menu-item-price">€8.00</span>
+                </div>
+                <p class="menu-item-desc">Old Tom gin, sour mix, secret soda</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-top">
+                    <span class="menu-item-name">Forbidden Fruit</span>
+                    <span class="menu-item-price">€12.00</span>
+                </div>
+                <p class="menu-item-desc">Pisco, apple and chestnut liqueur, apple cordial, orange bitters and sour mix</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-top">
+                    <span class="menu-item-name">Dante</span>
+                    <span class="menu-item-price">€12.00</span>
+                </div>
+                <p class="menu-item-desc">Ground Coffee Bourbon, elote liqueur, banana liqueur and hinoki bitters</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-top">
+                    <span class="menu-item-name">Eternity</span>
+                    <span class="menu-item-price">€12.00</span>
+                </div>
+                <p class="menu-item-desc">Shiitake infused Mezcal, Calvados Brandy, pear and cinnamon cordial, sour mix and umami bitter</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-top">
+                    <span class="menu-item-name">Adams Agave</span>
+                    <span class="menu-item-price">€12.00</span>
+                </div>
+                <p class="menu-item-desc">Fig infused tequila, rose petal shrub, Amaro Averna and yuzu tonic</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-top">
+                    <span class="menu-item-name">Flower of Eden</span>
+                    <span class="menu-item-price">€12.00</span>
+                </div>
+                <p class="menu-item-desc">Hibiscus infused gin, black tea liqueur, gooseberry juice, magic velvet, sour mix and sakura bitters</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-item-top">
+                    <span class="menu-item-name">Loin Cloth</span>
+                    <span class="menu-item-price">€12.00</span>
+                </div>
+                <p class="menu-item-desc">Pineapple rum, Aperol, pineapple infused wine, grapefruit bitters and sour mix</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── EDUARDO ── -->
+<section id="eduardo" class="section">
+    <div class="edu-grid fade-up">
+        <div class="edu-text">
+            <h2 class="s-h2" data-key="edu-h2">World Champion<br>Cocktail <span class="gold">Maker</span></h2>
+            <p data-key="edu-p1" style="margin-top:20px;">Owner and head bartender at Eden, Eduardo Alonso has won 5 national championships and 1 world championship. His cocktail ethos is the result of 20 years of travel, tastings and tinkerings around the world.</p>
+            <p data-key="edu-p2">From Tenerife to international competitions, his unique approach blends technical mastery with a genuine love for the craft. Every cocktail at Eden is a reflection of that journey.</p>
+            <p data-key="edu-p3">Now bringing that world-class expertise to Callao Salvaje, right here at Eden Cocktail &amp; Gin Club.</p>
+            <a href="https://www.instagram.com/p/DFL2vMcIqLA/"
+               target="_blank"
+               rel="noopener"
+               class="edu-ig-link"
+               data-key="edu-vid-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Watch Eduardo's Skills on Instagram</span>
+            </a>
+        </div>
+        <div class="edu-photo">
+            <img src="brand_asests/edu.jpg.webp" alt="Eduardo Alonso, World Champion Bartender at Eden Cocktail and Gin Club">
+        </div>
+    </div>
+</section>
+
+<!-- ── VIDEOS — PHONE FRAMES ── -->
+<section id="videos" class="section videos-section">
+    <div class="videos-header fade-up">
+        <div class="s-label" data-key="vid-label">See Us in Action</div>
+        <h2 class="s-h2" data-key="vid-h2">Live at <span class="eden-font">Eden</span></h2>
+        <p data-key="vid-sub">Tap to watch on Instagram</p>
+    </div>
+    <div class="phones-row fade-up">
+
+        <!-- Phone 1 — Eduardo's skills -->
+        <div class="phone-wrap">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="phone-island"></div>
+                    <div class="phone-content">
+                        <div class="ig-preview">
+                            <img class="ig-preview-bg" src="brand_asests/mojito.jpg" alt="">
+                            <div class="ig-gradient"></div>
+                            <div class="ig-top">
+                                <div class="ig-avatar">
+                                    <img src="brand_asests/eden-logo.png" alt="Eden">
+                                </div>
+                                <span class="ig-handle-text">edencocktailginclub</span>
+                            </div>
+                            <div class="ig-sidebar">
+                                <div class="ig-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                                    <span>248</span>
+                                </div>
+                                <div class="ig-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                    <span>43</span>
+                                </div>
+                                <div class="ig-icon">
+                                    <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                    <span>Share</span>
+                                </div>
+                            </div>
+                            <div class="ig-music">
+                                <div class="ig-music-disc"></div>
+                                <span>Eden Cocktail Gin Club · Original Audio</span>
+                            </div>
+                            <div class="ig-bottom">
+                                <p class="ig-caption-text" data-key="vid1-caption">Watch Eduardo work his magic 🍹✨</p>
+                            </div>
+                            <a class="ig-tap-link"
+                               href="https://www.instagram.com/p/DFL2vMcIqLA/"
+                               target="_blank" rel="noopener">
+                                <div class="ig-play">
+                                    <svg viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="phone-label" data-key="vid1-label">Eduardo's Craft</p>
+        </div>
+
+        <!-- Phone 2 — Video 1 -->
+        <div class="phone-wrap">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="phone-island"></div>
+                    <div class="phone-content">
+                        <div class="ig-preview">
+                            <img class="ig-preview-bg" src="brand_asests/gitarist.png" alt="">
+                            <div class="ig-gradient"></div>
+                            <div class="ig-top">
+                                <div class="ig-avatar">
+                                    <img src="brand_asests/eden-logo.png" alt="Eden">
+                                </div>
+                                <span class="ig-handle-text">edencocktailginclub</span>
+                            </div>
+                            <div class="ig-sidebar">
+                                <div class="ig-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                                    <span>312</span>
+                                </div>
+                                <div class="ig-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                    <span>58</span>
+                                </div>
+                                <div class="ig-icon">
+                                    <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                    <span>Share</span>
+                                </div>
+                            </div>
+                            <div class="ig-music">
+                                <div class="ig-music-disc"></div>
+                                <span>Eden Cocktail Gin Club · Original Audio</span>
+                            </div>
+                            <div class="ig-bottom">
+                                <p class="ig-caption-text" data-key="vid2-caption">Live music vibes at Eden 🎸🌙</p>
+                            </div>
+                            <a class="ig-tap-link"
+                               href="https://www.instagram.com/p/DMquHZBorYF/"
+                               target="_blank" rel="noopener">
+                                <div class="ig-play">
+                                    <svg viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="phone-label" data-key="vid2-label">Live at Eden</p>
+        </div>
+
+        <!-- Phone 3 — Video 2 -->
+        <div class="phone-wrap">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="phone-island"></div>
+                    <div class="phone-content">
+                        <div class="ig-preview">
+                            <img class="ig-preview-bg" src="brand_asests/girls.png" alt="">
+                            <div class="ig-gradient"></div>
+                            <div class="ig-top">
+                                <div class="ig-avatar">
+                                    <img src="brand_asests/eden-logo.png" alt="Eden">
+                                </div>
+                                <span class="ig-handle-text">edencocktailginclub</span>
+                            </div>
+                            <div class="ig-sidebar">
+                                <div class="ig-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                                    <span>521</span>
+                                </div>
+                                <div class="ig-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                    <span>94</span>
+                                </div>
+                                <div class="ig-icon">
+                                    <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                    <span>Share</span>
+                                </div>
+                            </div>
+                            <div class="ig-music">
+                                <div class="ig-music-disc"></div>
+                                <span>Eden Cocktail Gin Club · Original Audio</span>
+                            </div>
+                            <div class="ig-bottom">
+                                <p class="ig-caption-text" data-key="vid3-caption">Good times at Eden 🥂🌴</p>
+                            </div>
+                            <a class="ig-tap-link"
+                               href="https://www.instagram.com/p/DVPabEtjI0j/"
+                               target="_blank" rel="noopener">
+                                <div class="ig-play">
+                                    <svg viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="phone-label" data-key="vid3-label">Eden Nights</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ── GALLERY — "Evenings and Nights at EDEN" ── -->
+<section id="gallery" class="section-dark">
+    <div class="gallery-header fade-up">
+        <div class="s-label" data-key="gal-label">Gallery</div>
+        <h2 class="s-h2" data-key="gal-h2">Evenings &amp; Nights<br>at <span class="eden-font">Eden</span></h2>
+        <p data-key="gal-sub">Scroll to explore</p>
+    </div>
+    <div class="gallery-track" id="galleryTrack">
+        <div class="g-item"><img src="brand_asests/edenn.jpg" alt="Eden"></div>
+        <div class="g-item"><img src="brand_asests/terrace.png" alt="Eden terrace"></div>
+        <div class="g-item"><img src="brand_asests/girl.jpg" alt="Eden experience"></div>
+        <div class="g-item"><img src="brand_asests/cocktail.jpg" alt="Eden cocktails"></div>
+        <div class="g-item"><img src="brand_asests/girls.png" alt="Friends at Eden"></div>
+        <div class="g-item"><img src="brand_asests/fire.jpg" alt="Fire cocktail"></div>
+        <div class="g-item"><img src="brand_asests/cocktail-bar-callao-salvaje-1024x768.jpg.webp" alt="Eden bar"></div>
+    </div>
+</section>
+
+<!-- ── BOOK A TABLE ── -->
+<section id="book" class="section book-section">
+    <img class="book-bg" src="brand_asests/Eden Cocktails Callao Salvaje-64.jpg" alt="">
+    <div class="book-overlay"></div>
+    <div class="book-inner fade-up">
+        <div class="s-label" data-key="book-label">Reservations</div>
+        <h2 class="s-h2" data-key="book-h2">Book a <span class="gold">Table</span></h2>
+        <p data-key="book-sub">Reserve your spot at Eden. Walk ins are always welcome too.</p>
+        <form class="book-form" onsubmit="return false;">
+            <div class="f-group">
+                <label data-key="lbl-name">Your Name</label>
+                <input type="text" data-ph="ph-name" placeholder="Your Name">
+            </div>
+            <div class="f-group">
+                <label data-key="lbl-email">Email Address</label>
+                <input type="email" data-ph="ph-email" placeholder="Email Address">
+            </div>
+            <div class="f-group">
+                <label data-key="lbl-phone">Phone Number</label>
+                <input type="tel" data-ph="ph-phone" placeholder="Phone Number">
+            </div>
+            <div class="f-group">
+                <label data-key="lbl-guests">Number of Guests</label>
+                <select>
+                    <option>1 to 2</option>
+                    <option>3 to 4</option>
+                    <option>5 to 6</option>
+                    <option>7+</option>
+                </select>
+            </div>
+            <div class="f-group">
+                <label data-key="lbl-date">Date</label>
+                <input type="date">
+            </div>
+            <div class="f-group">
+                <label data-key="lbl-time">Preferred Time</label>
+                <select>
+                    <option>18:00</option>
+                    <option>19:00</option>
+                    <option>20:00</option>
+                    <option>21:00</option>
+                    <option>22:00</option>
+                    <option>23:00</option>
+                </select>
+            </div>
+            <div class="f-group full-col">
+                <label data-key="lbl-msg">Special Requests</label>
+                <textarea data-ph="ph-msg" placeholder="Any special requests?"></textarea>
+            </div>
+            <div class="full-col" style="text-align:left; margin-top:6px;">
+                <button type="submit" class="btn" data-key="book-btn">Reserve Now</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- ── FIND US ── -->
+<section id="find-us" class="section">
+    <div class="fade-up">
+        <div class="s-label" data-key="find-label">Find Us</div>
+        <h2 class="s-h2" data-key="find-h2">Come Visit <span class="gold">Us</span></h2>
+        <div class="find-grid">
+            <div class="find-col">
+                <span class="find-col-lbl" data-key="find-loc-lbl">Location</span>
+                <p data-key="find-loc">Calle el Jable 43<br>CC Apolo Sur II Local C1 y C3<br>Callao Salvaje, Adeje 38678<br>S/C de Tenerife</p>
+            </div>
+            <div class="find-sep"></div>
+            <div class="find-col">
+                <span class="find-col-lbl" data-key="find-hrs-lbl">Opening Hours</span>
+                <p data-key="find-hrs">Tuesday to Sunday<br>17:00 to 01:00<br>Monday: Closed</p>
+            </div>
+            <div class="find-sep"></div>
+            <div class="find-col">
+                <span class="find-col-lbl" data-key="find-res-lbl">Reservations</span>
+                <p data-key="find-res">Walk-ins always welcome<br>Groups: please call ahead<br>Private events on request</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+    <div class="footer-logo">
+        <img src="brand_asests/eden-logo.png" alt="Eden">
+    </div>
+    <p class="footer-copy" data-key="footer-copy">© 2025 Eden Cocktail &amp; Gin Club · Callao Salvaje, Tenerife</p>
+    <div class="footer-social">
+        <a href="https://www.instagram.com/edencocktailginclub" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" >Facebook</a>
+    </div>
+</footer>
+
+<script>
+/* ══ TRANSLATIONS ══ */
+const T = {
+    en: {
+        'nav-ckt':   'Cocktails',
+        'nav-edu':   'Our Bartender',
+        'nav-perf':  'Evenings',
+        'nav-vids':  'Videos',
+        'nav-book':  'Book a Table',
+        'hero-subtitle': 'Cocktail &amp; Gin Club',
+        'hero-tagline':  "Callao Salvaje's premier cocktail bar, renowned for its expertly crafted cocktails, stylish ambience &amp; exceptional service.",
+        'hero-btn':      'Book a Table',
+        'ckt-label':    'Cocktail Bar',
+        'ckt-h2':       'Where Memories<br>Are <span class="gold">Made</span>',
+        'ckt-p1':       'Stylish and trendy cocktail bar, nestled in the heart of Callao Salvaje. Get ready to experience a whole new level of taste sensations and a haven for cocktail enthusiasts!',
+        'ckt-hrs-lbl':  'Opening Hours',
+        'ckt-hrs':      'Tue to Sun: 17:00 to 01:00<br>Monday: Closed',
+        'ckt-addr-lbl': 'Address',
+        'ckt-addr':     'Calle el Jable 43<br>CC Apolo Sur II Local C1 y C3<br>Callao Salvaje, Adeje 38678',
+        'ckt-menu-btn': 'Signature Cocktails',
+        'ckt-btn':      'Reserve Your Table',
+        'edu-label': 'Meet the Man Behind the Bar',
+        'edu-badge': 'World Champion Cocktail Maker',
+        'edu-h2':    'World Champion<br>Cocktail <span class="gold">Maker</span>',
+        'edu-p1':    'Owner and head bartender at Eden, Eduardo Alonso has won 5 national championships and 1 world championship. His cocktail ethos is the result of 20 years of travel, tastings and tinkerings around the world.',
+        'edu-p2':    'From Tenerife to international competitions, his unique approach blends technical mastery with a genuine love for the craft. Every cocktail at Eden is a reflection of that journey.',
+        'edu-p3':    'Now bringing that world class expertise to Callao Salvaje, right here at Eden Cocktail &amp; Gin Club.',
+        'edu-vid-link': '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Watch Eduardo\'s Skills on Instagram</span>',
+        'perf-label': 'Live at Eden',
+        'perf-h2':   'Live Performances<br>at <span class="eden-font">Eden</span>',
+        'perf-note': 'Our stage comes alive every night with incredible live talent. Expect soulful vocals, live guitar, acoustic duos and more. No two evenings at Eden are ever the same. Follow us on Instagram to see who is performing tonight.',
+        'perf-ig':   '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Follow us for tonight\'s lineup',
+        'vid-label': 'See Us in Action',
+        'vid-h2':    'Live at <span class="eden-font">Eden</span>',
+        'vid-sub':   'Tap to watch on Instagram',
+        'vid1-caption': 'Watch Eduardo work his magic 🍹✨',
+        'vid1-label':   "Eduardo's Craft",
+        'vid2-caption': 'Live music vibes at Eden 🎸🌙',
+        'vid2-label':   'Live at Eden',
+        'vid3-caption': 'Good times at Eden 🥂🌴',
+        'vid3-label':   'Eden Nights',
+        'gal-label': 'Gallery',
+        'gal-h2':    'Evenings &amp; Nights<br>at <span class="eden-font">Eden</span>',
+        'gal-sub':   'Scroll to explore',
+        'book-label':'Reservations',
+        'book-h2':   'Book a <span class="gold">Table</span>',
+        'book-sub':  'Reserve your spot at Eden. Walk ins are always welcome too.',
+        'lbl-name':  'Your Name',
+        'lbl-email': 'Email Address',
+        'lbl-phone': 'Phone Number',
+        'lbl-guests':'Number of Guests',
+        'lbl-date':  'Date',
+        'lbl-time':  'Preferred Time',
+        'lbl-msg':   'Special Requests',
+        'ph-name':   'Your Name',
+        'ph-email':  'Email Address',
+        'ph-phone':  'Phone Number',
+        'ph-msg':    'Any special requests?',
+        'book-btn':  'Reserve Now',
+        'find-label':'Find Us',
+        'find-h2':   'Come Visit <span class="gold">Us</span>',
+        'find-loc-lbl':'Location',
+        'find-loc':  'Calle el Jable 43<br>CC Apolo Sur II Local C1 y C3<br>Callao Salvaje, Adeje 38678<br>S/C de Tenerife',
+        'find-hrs-lbl':'Opening Hours',
+        'find-hrs':  'Tuesday to Sunday<br>17:00 to 01:00<br>Monday: Closed',
+        'find-res-lbl':'Reservations',
+        'find-res':  'Walk ins always welcome<br>Groups: please call ahead<br>Private events on request',
+        'footer-copy':'© 2025 Eden Cocktail &amp; Gin Club · Callao Salvaje, Tenerife',
+    },
+    es: {
+        'nav-ckt':   'Cócteles',
+        'nav-edu':   'Nuestro Barman',
+        'nav-perf':  'Veladas',
+        'nav-vids':  'Vídeos',
+        'nav-book':  'Reservar Mesa',
+        'hero-subtitle': 'Cocktail &amp; Gin Club',
+        'hero-tagline':  'El bar de cócteles de referencia en Callao Salvaje, reconocido por sus cócteles artesanales, ambiente elegante y servicio excepcional.',
+        'hero-btn':      'Reservar Mesa',
+        'ckt-label':    'Bar de Cócteles',
+        'ckt-h2':       'Donde los Recuerdos<br>Se <span class="gold">Crean</span>',
+        'ckt-p1':       'Bar de cócteles moderno y con estilo, ubicado en el corazón de Callao Salvaje. Prepárate para experimentar un nuevo nivel de sensaciones y un paraíso para los amantes de los cócteles.',
+        'ckt-hrs-lbl':  'Horario',
+        'ckt-hrs':      'Mar a Dom: 17:00 a 01:00<br>Lunes: Cerrado',
+        'ckt-addr-lbl': 'Dirección',
+        'ckt-addr':     'Calle el Jable 43<br>CC Apolo Sur II Local C1 y C3<br>Callao Salvaje, Adeje 38678',
+        'ckt-menu-btn': 'Cócteles de Firma',
+        'ckt-btn':      'Reservar Mesa',
+        'edu-label': 'El Hombre Detrás de la Barra',
+        'edu-badge': 'Campeón Mundial de Cócteles',
+        'edu-h2':    'Campeón Mundial<br>de <span class="gold">Cócteles</span>',
+        'edu-p1':    'Propietario y barman jefe de Eden, Eduardo Alonso ha ganado 5 campeonatos nacionales y 1 campeonato mundial. Su filosofía de cócteles es el resultado de 20 años de viajes, catas y experimentaciones por todo el mundo.',
+        'edu-p2':    'De Tenerife a competiciones internacionales, su enfoque único combina maestría técnica con un amor genuino por el oficio. Cada cóctel en Eden es un reflejo de ese viaje.',
+        'edu-p3':    'Ahora trae esa experiencia de clase mundial a Callao Salvaje, aquí en Eden Cocktail &amp; Gin Club.',
+        'edu-vid-link': '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Ver las Habilidades de Eduardo en Instagram</span>',
+        'perf-label': 'En Vivo en Eden',
+        'perf-h2':   'Actuaciones en Vivo<br>en <span class="eden-font">Eden</span>',
+        'perf-note': 'Nuestro escenario cobra vida cada noche con talentos en vivo increíbles. Espera voces llenas de soul, guitarra acústica, dúos en vivo y mucho más. No hay dos veladas iguales en Eden. Síguenos en Instagram para ver quién actúa esta noche.',
+        'perf-ig':   '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Síguenos para la programación de esta noche',
+        'vid-label': 'Véanos en Acción',
+        'vid-h2':    'En Vivo en <span class="eden-font">Eden</span>',
+        'vid-sub':   'Toca para ver en Instagram',
+        'vid1-caption': 'Mira a Eduardo hacer su magia 🍹✨',
+        'vid1-label':   'El Arte de Eduardo',
+        'vid2-caption': 'Música en vivo en Eden 🎸🌙',
+        'vid2-label':   'En Vivo en Eden',
+        'vid3-caption': 'Buenos momentos en Eden 🥂🌴',
+        'vid3-label':   'Noches en Eden',
+        'gal-label': 'Galería',
+        'gal-h2':    'Tardes y Noches<br>en <span class="eden-font">Eden</span>',
+        'gal-sub':   'Desplázate para explorar',
+        'book-label':'Reservas',
+        'book-h2':   'Reservar una <span class="gold">Mesa</span>',
+        'book-sub':  'Reserva tu sitio en Eden. Los sin reserva son siempre bienvenidos.',
+        'lbl-name':  'Tu Nombre',
+        'lbl-email': 'Correo Electrónico',
+        'lbl-phone': 'Teléfono',
+        'lbl-guests':'Número de Personas',
+        'lbl-date':  'Fecha',
+        'lbl-time':  'Hora Preferida',
+        'lbl-msg':   'Solicitudes Especiales',
+        'ph-name':   'Tu Nombre',
+        'ph-email':  'Correo Electrónico',
+        'ph-phone':  'Número de Teléfono',
+        'ph-msg':    '¿Alguna solicitud especial?',
+        'book-btn':  'Reservar Ahora',
+        'find-label':'Encuéntranos',
+        'find-h2':   'Ven a <span class="gold">Visitarnos</span>',
+        'find-loc-lbl':'Ubicación',
+        'find-loc':  'Calle el Jable 43<br>CC Apolo Sur II Local C1 y C3<br>Callao Salvaje, Adeje 38678<br>S/C de Tenerife',
+        'find-hrs-lbl':'Horario',
+        'find-hrs':  'Martes a Domingo<br>17:00 a 01:00<br>Lunes: Cerrado',
+        'find-res-lbl':'Reservas',
+        'find-res':  'Sin reserva siempre bienvenido<br>Grupos: llamar con antelación<br>Eventos privados disponibles',
+        'footer-copy':'© 2025 Eden Cocktail &amp; Gin Club · Callao Salvaje, Tenerife',
+    }
+};
+
+let lang = 'en';
+
+function applyLang(l) {
+    lang = l;
+    document.querySelectorAll('[data-key]').forEach(el => {
+        const v = T[l][el.dataset.key];
+        if (v !== undefined) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-ph]').forEach(el => {
+        const v = T[l][el.dataset.ph];
+        if (v !== undefined) el.placeholder = v;
+    });
+    document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === l);
+    });
+    document.documentElement.lang = l;
+}
+
+document.querySelectorAll('.lang-btn').forEach(b => {
+    b.addEventListener('click', () => applyLang(b.dataset.lang));
+});
+
+/* ══ NAV SCROLL ══ */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+/* ══ MOBILE MENU ══ */
+const mobMenu = document.getElementById('mobMenu');
+document.getElementById('menuOpen').addEventListener('click',  () => mobMenu.classList.add('open'));
+document.getElementById('menuClose').addEventListener('click', () => mobMenu.classList.remove('open'));
+function closeMob() { mobMenu.classList.remove('open'); }
+
+/* ══ GALLERY DRAG ══ */
+const track = document.getElementById('galleryTrack');
+let dragging = false, startX = 0, startScroll = 0;
+
+track.addEventListener('mousedown', e => {
+    dragging = true;
+    startX = e.pageX - track.offsetLeft;
+    startScroll = track.scrollLeft;
+});
+document.addEventListener('mouseup',    () => { dragging = false; });
+document.addEventListener('mouseleave', () => { dragging = false; });
+track.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    e.preventDefault();
+    track.scrollLeft = startScroll - (e.pageX - track.offsetLeft - startX) * 1.4;
+});
+track.addEventListener('touchstart', e => {
+    startX = e.touches[0].pageX;
+    startScroll = track.scrollLeft;
+}, { passive: true });
+track.addEventListener('touchmove', e => {
+    track.scrollLeft = startScroll - (e.touches[0].pageX - startX);
+}, { passive: true });
+
+/* ══ FADE-UP ══ */
+const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
